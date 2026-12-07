@@ -1,18 +1,12 @@
 # Praktikum Pertemuan 8: Material, Pencahayaan, dan Texture Mapping 3D
 
-Praktikum ini menggunakan `pygame` sebagai pengelola jendela/event dan `PyOpenGL` untuk merender objek 3D. Instalasi dependensi:
-
-```bash
-python -m pip install pygame PyOpenGL
-```
+Praktikum ini menggunakan `pygame` sebagai pengelola jendela/event dan `PyOpenGL` untuk merender objek 3D.
 
 ## Praktikum 1: Material dan Warna Objek
 
 **Kode:** [`Praktikum 01.py`](./Praktikum%2001.py)
 
-**Penjelasan Kode:**
-
-- `inisialisasi()` membuat jendela OpenGL `1000 x 500`, mengaktifkan `GL_DEPTH_TEST`, `GL_LIGHTING`, `GL_LIGHT0`, `GL_NORMALIZE`, dan `GL_BLEND` dengan `glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)` agar objek transparan bisa dirender.
+- fungsi `inisialisasi()` pada codedigunakan untuk  membuat jendela OpenGL `1000 x 500`, mengaktifkan `GL_DEPTH_TEST`, `GL_LIGHTING`, `GL_LIGHT0`, `GL_NORMALIZE`, dan `GL_BLEND` dengan `glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)` agar objek transparan bisa dirender.
 - Kamera diatur dengan `gluPerspective(30, ...)` lalu `gluLookAt(0, 3.5, 11, 0, 0.6, 0, ...)`, dan satu lampu `GL_LIGHT0` diberi posisi, `DIFFUSE`, serta `SPECULAR` bernilai putih.
 - Fungsi `hsv(h, s, v)` mengubah warna HSV (hue 0–360) menjadi RGB memakai `colorsys.hsv_to_rgb`, sehingga warna objek mudah diatur.
 - Fungsi `material(...)` mengisi parameter material OpenGL: `GL_AMBIENT`, `GL_DIFFUSE`, `GL_SPECULAR`, dan `GL_SHININESS`. Nilai `ambient` memperlembut bayangan dan `alpha` dipakai untuk transparansi.
@@ -35,9 +29,7 @@ python -m pip install pygame PyOpenGL
 
 **Kode:** [`Praktikum 02.py`](./Praktikum%2002.py)
 
-**Penjelasan Kode:**
-
-- `FILE_TEKSTUR` memetakan nama tekstur ke file gambar, yaitu `tekstur kayu.jpg`, `tekstur batu bata.jpg`, `tekstur batu.jpg`, dan `tekstur kain.jpg` di folder `assets`.
+- Pada code program terdapat `FILE_TEKSTUR` yang digunakan untuk memetakan nama tekstur ke file gambar, yaitu `tekstur kayu.jpg`, `tekstur batu bata.jpg`, `tekstur batu.jpg`, dan `tekstur kain.jpg` di folder `assets`.
 - `buat_tekstur()` memuat gambar dengan `pygame.image.load`, memperbesar ke `512 x 512`, lalu mengambil data piksel memakai `pygame.image.tostring(gambar, "RGB", True)` (parameter `True` membalik gambar agar orientasi UV benar di OpenGL).
 - Tekstur dibuat lewat `glGenTextures` dan `glTexImage2D`, dengan `GL_TEXTURE_WRAP_S/T = GL_REPEAT` serta filter `GL_LINEAR` agar hasil halus dan bisa diulang.
 - `vertex(u, v, normal, posisi)` menjadi pembantu untuk mengirim koordinat tekstur (`glTexCoord2f`), normal (`glNormal3f`), dan posisi (`glVertex3f`) sekaligus.
@@ -59,9 +51,7 @@ python -m pip install pygame PyOpenGL
 
 **Kode:** [`Miniproject.py`](./Miniproject.py)
 
-**Penjelasan Kode:**
-
-- `FILE_KURSI` dan `FILE_MEJA` menunjuk ke `assets/Object 3D Models/Kursi Taman.obj` dan `Meja.obj`. `FILE_TEKSTUR` mendata delapan tekstur (`kayu`, `batu`, `bata`, `kain`, `marmer`, `kainLemek`, `lempung`, `rumput`) yang semuanya dimuat ke `TEKSTUR`.
+- Pada code mini project tedapat `FILE_KURSI` dan `FILE_MEJA` yang digunakan untuk menunjuk ke `assets/Object 3D Models/Kursi Taman.obj` dan `Meja.obj`. `FILE_TEKSTUR` mendata delapan tekstur (`kayu`, `batu`, `bata`, `kain`, `marmer`, `kainLemek`, `lempung`, `rumput`) yang semuanya dimuat ke `TEKSTUR`.
 - `baca_obj()` membaca file OBJ baris per baris: `v` (vertex), `vt` (UV), `vn` (normal), `usemtl` (nama material), dan `f` (face). Face disimpan per material agar tiap bagian model bisa diberi material berbeda, dan indeks negatif (relatif terhadap akhir daftar) juga ditangani.
 - `buat_model()` menyusun semua face ke dalam satu display list (`glGenLists`/`glNewList`) agar render berulang menjadi cepat. Material tiap bagian diatur oleh `material(**bagian.get(nama, bawaan))`.
 - `material()` memilih tekstur lewat `glBindTexture` dan mengatur `GL_AMBIENT_AND_DIFFUSE`, `GL_SPECULAR`, serta `GL_SHININESS`; tekstur `None` memakai tekstur putih 1x1 sehingga objek tampil dengan warna material saja.
