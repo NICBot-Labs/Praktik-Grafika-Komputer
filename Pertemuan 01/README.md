@@ -6,6 +6,7 @@
 Program mendeklarasikan variabel untuk menyimpan koordinat titik `x` dan `y`, warna, serta ukuran. Nilai tersebut kemudian ditampilkan menggunakan f-string.
 
 **Hasil Praktikum 1**
+
 ![Hasil Praktikum 1](./Hasil%20Praktik/Hasil%20Praktik%20-%20Variabel.jpg)
 
 ### Soal 2: Input dan Output
