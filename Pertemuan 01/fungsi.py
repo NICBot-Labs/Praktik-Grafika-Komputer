@@ -10,4 +10,4 @@ x2 = int(input("Masukan x2 :"))
 y2 = int(input("Masukan y2 :"))
 
 hasil = hitung_jarak(x1,y1,x2, y2)
-print(f"hasil antara dia titik {hasil}")
+print(f"hasil jarak antara dua titik {hasil}")
