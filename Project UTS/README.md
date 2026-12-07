@@ -6,21 +6,6 @@
 
 ---
 
-## Preview Animasi
-
-![Demo Animasi Robot Pemindah Barang](assets/demo.gif)
-
-## Video Penjelasan & Demonstrasi
-
-| Jenis Video | Link | Deskripsi |
-|---|---|---|
-| **Video Penjelasan Singkat** | [Tonton video penjelasan](ISI_LINK_VIDEO_PENJELASAN) | Penjelasan singkat mengenai konsep grafika komputer yang dipakai (algoritma DDA, Midpoint Circle, Scanline Fill, transformasi geometri), penerapan Inverse Kinematics 2D, serta alur Finite State Machine pada animasi pick & place. |
-| **Video Demonstrasi Hasil** | [Tonton video demonstrasi](ISI_LINK_VIDEO_DEMONSTRASI) | Demonstrasi langsung program saat dijalankan (`python main.py`): robot mengambil kotak dari conveyor, memindahkannya ke bak truk, dan siklus berulang otomatis hingga truk penuh lalu berangkat. |
-
-> Ganti `ISI_LINK_VIDEO_PENJELASAN` dan `ISI_LINK_VIDEO_DEMONSTRASI` dengan URL video (YouTube/Google Drive) yang sebenarnya.
-
----
-
 ## a. Judul Proyek
 
 **Robot Pemindah Barang di Industri (Automated Pick & Place Robot)**
@@ -177,19 +162,19 @@ UTSGrafika/
 2. Klik kanan di editor → **Run 'main'** (atau tekan **`Ctrl + Shift + F10`**).
 3. Animasi robot langsung berjalan otomatis. Klik **⏹ Stop** atau tutup jendela untuk berhenti.
 
-#### 6. Troubleshooting
-
-| Masalah | Solusi |
-|---|---|
-| `ModuleNotFoundError: No module named 'pygame'` | Pastikan `pip install pygame` dijalankan pada interpreter/venv yang aktif. |
-| `FileNotFoundError: ... assets/...` | Pastikan **Working directory** = folder `UTSGrafika` dan folder `assets/` tidak dipindah. |
-| Jendela langsung tertutup | Jalankan dengan **Run**, bukan lewat Python Console interaktif. |
-| Python tidak terdeteksi | Ulangi langkah pengaturan interpreter. |
-
 ### Catatan
 - Pastikan folder `assets/` berada di lokasi yang sama dengan `main.py`. Jika `lights.png` tidak ditemukan, program tetap berjalan memakai lampu prosedural sebagai fallback.
 - Animasi berjalan penuh otomatis tanpa kontrol keyboard; hanya event *quit* (menutup jendela) yang diproses.
 
 ---
+## G. Video Penjelasan & Demonstrasi
 
-*Dibuat sebagai laporan UTS mata kuliah Grafika Komputer.*
+| Jenis Video | Link | Deskripsi |
+|---|---|---|
+| **Video Penjelasan dan Demonstrasi Hasil** | [Tonton video penjelasan](https://youtu.be/bDX3AFkKzOc) | Penjelasan singkat mengenai konsep grafika komputer yang dipakai (algoritma DDA, Midpoint Circle, Scanline Fill, transformasi geometri), penerapan Inverse Kinematics 2D dan hasil dari project|
+---
+## HH. Preview Animasi
+Demo hasil project dangan format GIF <br>
+![Demo Animasi Robot Pemindah Barang](assets/demo.gif)
+
+---
