@@ -173,7 +173,7 @@ UTSGrafika/
 |---|---|---|
 | **Video Penjelasan dan Demonstrasi Hasil** | [Tonton video penjelasan](https://youtu.be/bDX3AFkKzOc) | Penjelasan singkat mengenai konsep grafika komputer yang dipakai (algoritma DDA, Midpoint Circle, Scanline Fill, transformasi geometri), penerapan Inverse Kinematics 2D dan hasil dari project|
 ---
-## HH. Preview Animasi
+## H. Preview Animasi
 Demo hasil project dangan format GIF <br>
 ![Demo Animasi Robot Pemindah Barang](assets/demo.gif)
 
