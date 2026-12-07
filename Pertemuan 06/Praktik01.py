@@ -2,6 +2,11 @@
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 import numpy as np
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+OUTPUT_DIR = BASE_DIR / "Output"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 fig, ax = plt.subplots(figsize=(8, 4))
 
@@ -88,5 +93,12 @@ ani = animation.FuncAnimation(
     interval=30,
     blit=True
 )
+
+gif_path = OUTPUT_DIR / "Animasi_Translasi_Rotasi.gif"
+ani.save(gif_path, writer=animation.PillowWriter(fps=30))
+print("====================================")
+print("ANIMASI TRANSLASI DAN ROTASI BERHASIL DIBUAT")
+print("====================================")
+print("GIF:", gif_path)
 
 plt.show()

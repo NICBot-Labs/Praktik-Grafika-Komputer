@@ -2,17 +2,14 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
-import matplotlib.image as mpimg
+from PIL import Image
 
 from matplotlib.transforms import Affine2D
 
 BASE_DIR = Path(__file__).resolve().parent
-
 ASSET_DIR = BASE_DIR / "asset"
 OUTPUT_DIR = BASE_DIR / "Output"
-
 OUTPUT_DIR.mkdir(exist_ok=True)
-
 IMAGE_PATH = ASSET_DIR / "rudal.png"
 
 if not IMAGE_PATH.exists():
@@ -20,20 +17,23 @@ if not IMAGE_PATH.exists():
         f"Gambar rudal tidak ditemukan: {IMAGE_PATH}"
     )
 
-rudal_img = mpimg.imread(IMAGE_PATH)
+with Image.open(IMAGE_PATH) as image:
+    rudal_img = np.asarray(
+        image.convert("RGBA").resize(
+            (192, 192),
+            Image.LANCZOS
+        )
+    )
 
-FPS = 20
+FPS = 15
 DURATION = 10
 TOTAL_FRAMES = FPS * DURATION
-
 RUDAL_WIDTH = 1.0
 RUDAL_HEIGHT = 1.8
-
 P0 = np.array([2.0, 1.0])    # Titik awal
 P1 = np.array([2.5, 7.0])    # Kontrol lengkungan pertama
 P2 = np.array([9.0, 8.0])    # Kontrol lengkungan kedua
 P3 = np.array([10.0, 1.0])  # Titik akhir
-
 
 def bezier_curve(t):
     position = (
@@ -42,9 +42,7 @@ def bezier_curve(t):
         + 3 * (1-t) * t**2 * P2
         + t**3 * P3
     )
-
     return position
-
 def bezier_derivative(t):
     derivative = (
         3 * (1-t)**2 * (P1-P0)
@@ -53,10 +51,9 @@ def bezier_derivative(t):
     )
     return derivative
 
-fig, ax = plt.subplots(figsize=(11, 8))
+fig, ax = plt.subplots(figsize=(9, 6.5))
 fig.suptitle(
-    "MINI PROJECT GRAFIKA KOMPUTER\n"
-    "ANIMASI RUDAL MENGIKUTI KURVA BEZIER 2D",
+    "MINI PROJECT GRAFIKA KOMPUTER\n",
     fontsize=14,
     fontweight="bold",
     color="#17365D"
@@ -73,11 +70,6 @@ ax.set_yticks([])
 
 for spine in ax.spines.values():
     spine.set_visible(False)
-
-
-# =========================================================
-# 6. BACKGROUND
-# =========================================================
 
 np.random.seed(10)
 
@@ -109,11 +101,6 @@ ax.axhline(
     zorder=3
 )
 
-
-# =========================================================
-# 7. MENGGAMBAR JALUR KURVA BEZIER
-# =========================================================
-
 curve_t = np.linspace(0, 1, 200)
 
 curve_points = np.array([
@@ -132,10 +119,6 @@ ax.plot(
     zorder=4
 )
 
-# =========================================================
-# 8. TITIK KONTROL BEZIER
-# =========================================================
-
 ax.scatter(
     [P1[0], P2[0]],
     [P1[1], P2[1]],
@@ -144,10 +127,6 @@ ax.scatter(
     zorder=5
 )
 
-
-# =========================================================
-# 9. MEMASUKKAN GAMBAR RUDAL
-# =========================================================
 
 initial_position = bezier_curve(0)
 
@@ -164,11 +143,6 @@ rudal = ax.imshow(
     aspect="auto",
     zorder=10
 )
-
-
-# =========================================================
-# 10. INFORMASI ANIMASI
-# =========================================================
 
 status = ax.text(
     6,
@@ -193,52 +167,24 @@ info = ax.text(
     zorder=20
 )
 
-
-# =========================================================
-# 11. FUNGSI UPDATE ANIMASI
-# =========================================================
-
 def update(frame):
-
-    # Normalisasi waktu
     t = frame / (TOTAL_FRAMES - 1)
-
-    # -----------------------------------------------------
-    # A. TRANSLASI MENGIKUTI KURVA BEZIER
-    # -----------------------------------------------------
-
     position = bezier_curve(t)
 
     x_position = position[0]
     y_position = position[1]
-
-    # -----------------------------------------------------
-    # B. ROTASI BERDASARKAN ARAH LINTASAN
-    # -----------------------------------------------------
-
     direction = bezier_derivative(t)
 
-    # Sudut arah gerakan terhadap sumbu X
     tangent_angle = np.degrees(
         np.arctan2(direction[1], direction[0])
     )
 
-    # Gambar rudal diasumsikan hidungnya menghadap ke atas.
-    # Sudut -90 derajat menyesuaikan arah gambar ke tangent.
     rotation_angle = tangent_angle - 90
-
-    # -----------------------------------------------------
-    # C. SCALING OBJEK
-    # -----------------------------------------------------
 
     scale = 1.0 + 0.08 * np.sin(np.pi * t)
 
     current_width = RUDAL_WIDTH * scale
     current_height = RUDAL_HEIGHT * scale
-
-    # -----------------------------------------------------
-    # D. MEMPERBARUI POSISI GAMBAR
-    # -----------------------------------------------------
 
     extent = [
         x_position - current_width / 2,
@@ -248,10 +194,6 @@ def update(frame):
     ]
 
     rudal.set_extent(extent)
-
-    # -----------------------------------------------------
-    # E. ROTASI TERHADAP TITIK PUSAT RUDAL
-    # -----------------------------------------------------
 
     transform = (
         Affine2D()
@@ -265,12 +207,13 @@ def update(frame):
 
     rudal.set_transform(transform)
 
+    status.set_text("Rudal Meluncur")
+    info.set_text(
+        f"Posisi: ({x_position:.2f}, {y_position:.2f}) | "
+        f"Rotasi: {rotation_angle:.1f} derajat"
+    )
+
     return [rudal, status, info]
-
-
-# =========================================================
-# 12. MEMBUAT ANIMASI
-# =========================================================
 
 ani = animation.FuncAnimation(
     fig,
@@ -282,32 +225,29 @@ ani = animation.FuncAnimation(
 )
 
 
-# # =========================================================
-# # 13. MENYIMPAN GIF DAN PNG
-# # =========================================================
-#
-# plt.tight_layout(rect=[0, 0, 1, 0.92])
-#
-# gif_path = OUTPUT_DIR / "Animasi_Rudal_Kurva.gif"
-# png_path = OUTPUT_DIR / "Preview_Rudal_Kurva.png"
-#
-# ani.save(
-#     gif_path,
-#     writer=animation.PillowWriter(fps=FPS)
-# )
-#
-# update(40)
-#
-# fig.savefig(
-#     png_path,
-#     dpi=150,
-#     bbox_inches="tight"
-# )
-#
-# print("====================================")
-# print("ANIMASI RUDAL BERHASIL DIBUAT")
-# print("====================================")
-# print("GIF:", gif_path)
-# print("PNG:", png_path)
+plt.tight_layout(rect=[0, 0, 1, 0.92])
+
+gif_path = OUTPUT_DIR / "Animasi_Rudal_Kurva.gif"
+png_path = OUTPUT_DIR / "Preview_Rudal_Kurva.png"
+
+ani.save(
+    gif_path,
+    writer=animation.PillowWriter(fps=FPS),
+    dpi=80
+)
+
+update(40)
+
+fig.savefig(
+    png_path,
+    dpi=150,
+    bbox_inches="tight"
+)
+
+print("====================================")
+print("ANIMASI RUDAL BERHASIL DIBUAT")
+print("====================================")
+print("GIF:", gif_path)
+print("PNG:", png_path)
 
 plt.show()
